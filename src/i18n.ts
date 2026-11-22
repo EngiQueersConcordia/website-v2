@@ -11,7 +11,7 @@ const files = import.meta.glob<Record<string, string>>(
 );
 const resources: Record<string, Record<string, Record<string, string>>> = {};
 for (const [path, data] of Object.entries(files)) {
-  const [, lng, ns] = path.match(/\.\/data\/locales\/([^/]+)\/([^/]+)\.json$/)!;
+  const [, lng, ns] = /\.\/data\/locales\/([^/]+)\/([^/]+)\.json$/.exec(path)!;
   (resources[lng] ??= {})[ns] = data;
 }
 
@@ -29,7 +29,7 @@ export async function initI18n(context: APIContext): Promise<i18n> {
     interpolation: { escapeValue: false }, // Astro escapes what {t(...)} renders
   });
 
-  const lang = context.params["lang"] ?? defaultLang;
+  const lang = context.params.lang ?? defaultLang;
   await i18n.changeLanguage(lang);
   return i18n;
 }
@@ -50,12 +50,14 @@ export function delocalizePath(path: string) {
   if (
     pathComponents.length >= 2 &&
     pathComponents.at(0) === "" &&
+    // eslint-disable-next-line @typescript-eslint/no-confusing-non-null-assertion
     pathComponents.at(1)! in languages
   ) {
     pathComponents.splice(1, 1);
     return pathComponents.join("/");
   }
 
+  // eslint-disable-next-line @typescript-eslint/no-confusing-non-null-assertion
   if (pathComponents.length >= 1 && pathComponents.at(0)! in languages) {
     pathComponents.splice(0, 1);
     return pathComponents.join("/");

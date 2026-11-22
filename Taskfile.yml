@@ -22,7 +22,12 @@ tasks:
     desc: "Run dev server"
     deps:
       - generate
-    cmd: astro dev
+    cmd: npx astro dev
+  lint:
+    desc: "Run linters"
+    deps:
+      - lint:eslint
+      - lint:i18next
 
 
   generate:i18n-types:
@@ -34,7 +39,13 @@ tasks:
     cmd: npx i18next-cli types
 
   build:astro:
-    cmd: astro build
+    cmd: npx astro build
     use_gitignore: true
     sources:
       - "src/**/*"
+
+  lint:eslint:
+    cmd: npx eslint
+
+  lint:i18next:
+    cmd: npx i18next-cli lint
