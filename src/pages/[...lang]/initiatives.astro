@@ -1,0 +1,10 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+export { getStaticPaths } from "../../i18n";
+const t = Astro.locals.i18n.t;
+---
+
+<BaseLayout>
+  <p>Meow meow mewo meow</p>
+  <span>{t("meow")}</span>
+</BaseLayout>

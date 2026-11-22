@@ -1,0 +1,41 @@
+---
+import logoDark from "../assets/logo-dark.svg";
+import NavbarLink from "./NavbarLink.astro";
+import { getRelativeLocaleUrl } from "astro:i18n";
+---
+
+<header class="bg-black text-white font-serif max-h-20 flex text-lg/5">
+  <a
+    href={getRelativeLocaleUrl(Astro.locals.i18n.language)}
+    class="flex items-center line"
+  >
+    <img
+      class="h-full w-auto p-3"
+      src={logoDark.src}
+      height={logoDark.height}
+      width={logoDark.width}
+      alt="EngiQueers Concordia Logo"
+    />
+    EngiQueers Concordia
+  </a>
+
+  <nav class="contents">
+    <ol class="flex flex-row ml-auto items-center p-3 gap-6 bold text-xl">
+      <li>
+        <NavbarLink href="/">Home</NavbarLink>
+      </li>
+      <li>
+        <NavbarLink href="/about-us">About Us</NavbarLink>
+      </li>
+      <li>
+        <NavbarLink href="/initiatives">Initiatives</NavbarLink>
+      </li>
+      <li>
+        <NavbarLink href="/sponsors">Sponsors</NavbarLink>
+      </li>
+      <li>
+        <NavbarLink href="/contact-us">Contact Us</NavbarLink>
+      </li>
+    </ol>
+  </nav>
+</header>

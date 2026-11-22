@@ -1,0 +1,6 @@
+@import "reset.css";
+@import "tailwindcss";
+
+@theme {
+  --font-serif: var(--font-gyre-bonum);
+}

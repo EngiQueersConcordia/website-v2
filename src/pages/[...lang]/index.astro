@@ -1,0 +1,20 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import logoLight from "../../assets/logo-light.svg";
+
+export { getStaticPaths } from "../../i18n";
+const t = Astro.locals.i18n.getFixedT(null, "home");
+---
+
+<BaseLayout>
+  <img
+    src={logoLight.src}
+    height={logoLight.height}
+    width={logoLight.width}
+    alt="EngiQueers Concordia Logo"
+  />
+  <span>EngiQueers Concordia</span>
+  <span>Supporting Diversity in Engineering.</span>
+  <span>{t("test.test")}</span>
+  <span>{t("meow")}</span>
+</BaseLayout>
