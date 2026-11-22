@@ -1,14 +1,17 @@
 // src/i18n/index.ts
 import i18next, { type i18n } from "i18next";
-import type { APIContext, AstroGlobal } from "astro";
+import type { APIContext } from "astro";
 
-const files = import.meta.glob<Record<string, string>>("./locales/*/*.json", {
-  eager: true,
-  import: "default",
-});
+const files = import.meta.glob<Record<string, string>>(
+  "./data/locales/*/*.json",
+  {
+    eager: true,
+    import: "default",
+  },
+);
 const resources: Record<string, Record<string, Record<string, string>>> = {};
 for (const [path, data] of Object.entries(files)) {
-  const [, lng, ns] = path.match(/\.\/locales\/([^/]+)\/([^/]+)\.json$/)!;
+  const [, lng, ns] = path.match(/\.\/data\/locales\/([^/]+)\/([^/]+)\.json$/)!;
   (resources[lng] ??= {})[ns] = data;
 }
 

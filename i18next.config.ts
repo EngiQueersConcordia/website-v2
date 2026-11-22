@@ -6,7 +6,7 @@ export default defineConfig({
   locales: ["en", "fr"],
   extract: {
     input: "src/**/*.{astro,ts}",
-    output: "src/i18n/locales/{{language}}/{{namespace}}.json",
+    output: "src/data/locales/{{language}}/{{namespace}}.json",
     fallbackNS: "common",
     defaultNS: "common",
   },

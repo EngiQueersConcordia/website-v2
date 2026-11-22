@@ -27,7 +27,7 @@ tasks:
 
   generate:i18n-types:
     sources:
-      - src/i18n/locales/**
+      - src/data/locales/**
       - /i18next.config.ts
     generates:
       - src/@types/**
