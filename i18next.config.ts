@@ -3,7 +3,7 @@ import { defineConfig } from "i18next-cli";
 import astro from "i18next-cli-plugin-astro";
 
 export default defineConfig({
-  locales: ["en", "de"],
+  locales: ["en", "fr"],
   extract: {
     input: "src/**/*.{astro,ts}",
     output: "src/i18n/locales/{{language}}/{{namespace}}.json",

@@ -4,6 +4,7 @@ import Navbar from "../components/Navbar.astro";
 import { Font } from "astro:assets";
 import { defaultLang, delocalizePath, initI18n, languages } from "../i18n";
 import { getAbsoluteLocaleUrl } from "astro:i18n";
+const t = Astro.locals.i18n.t;
 ---
 
 <!doctype html>
@@ -15,7 +16,7 @@ import { getAbsoluteLocaleUrl } from "astro:i18n";
     <link rel="icon" href="/favicon.ico" />
     <meta name="generator" content={Astro.generator} />
     <Font cssVariable="--font-gyre-bonum" />
-    <title>Astro Basics</title>
+    <title>{t("engiqueers.name")}</title>
     {Object.keys(languages).map((l) => (
       <link
         rel="alternate"

@@ -2,6 +2,8 @@
 import logoDark from "../assets/logo-dark.svg";
 import NavbarLink from "./NavbarLink.astro";
 import { getRelativeLocaleUrl } from "astro:i18n";
+
+const t = Astro.locals.i18n.t;
 ---
 
 <header class="bg-black text-white font-serif max-h-20 flex text-lg/5">
@@ -14,9 +16,9 @@ import { getRelativeLocaleUrl } from "astro:i18n";
       src={logoDark.src}
       height={logoDark.height}
       width={logoDark.width}
-      alt="EngiQueers Concordia Logo"
+      alt={t("engiqueers.logo")}
     />
-    EngiQueers Concordia
+    {t("engiqueers.name")}
   </a>
 
   <nav class="contents">

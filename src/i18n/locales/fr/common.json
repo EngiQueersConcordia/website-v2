@@ -1,3 +1,7 @@
 {
-  "test.test": "Test (Français)"
+  "test": "Test (Français)",
+  "engiqueers": {
+    "name": "EngiQueers Concordia",
+    "logo": "Logo EngiQueers Concordia"
+  }
 }

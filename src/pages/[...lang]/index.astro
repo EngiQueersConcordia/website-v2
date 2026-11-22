@@ -11,10 +11,9 @@ const t = Astro.locals.i18n.getFixedT(null, "home");
     src={logoLight.src}
     height={logoLight.height}
     width={logoLight.width}
-    alt="EngiQueers Concordia Logo"
+    alt={t("engiqueers.logo")}
   />
-  <span>EngiQueers Concordia</span>
-  <span>Supporting Diversity in Engineering.</span>
-  <span>{t("test.test")}</span>
+  <span>{t("engiqueers.name")}</span>
+  <span>{t("engiqueers.motto")}</span>
   <span>{t("meow")}</span>
 </BaseLayout>
