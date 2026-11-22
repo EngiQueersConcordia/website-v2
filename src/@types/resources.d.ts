@@ -3,7 +3,7 @@ export default interface Resources {
   "common": {
     "engiqueers": {
       "logo": "EngiQueers Concordia Logo",
-      "motto": "Supporting Diversity in Engineering.",
+      "motsto": "Supporting Diversity in Engineering.",
       "name": "EngiQueers Concordia"
     },
     "test": "Test (English)"

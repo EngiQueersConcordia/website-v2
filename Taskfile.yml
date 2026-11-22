@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+
+version: '3'
+
+
+tasks:
+  default:
+    cmd: task -l
+    silent: true
+
+  generate:
+    desc: "Run automatic codegen"
+    deps:
+      - generate:i18n-types
+  build:
+    desc: "Build project"
+    deps:
+      - generate
+    cmds:
+      - task: build:astro
+  dev:
+    desc: "Run dev server"
+    deps:
+      - generate
+    cmd: astro dev
+
+
+  generate:i18n-types:
+    sources:
+      - src/i18n/locales/**
+      - /i18next.config.ts
+    generates:
+      - src/@types/**
+    cmd: npx i18next-cli types
+
+  build:astro:
+    cmd: astro build
+    use_gitignore: true
+    sources:
+      - "src/**/*"

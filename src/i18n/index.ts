@@ -20,7 +20,6 @@ export async function initI18n(context: APIContext): Promise<i18n> {
   const i18n = i18next.createInstance();
   await i18n.init({
     resources,
-    debug: true,
     fallbackLng: defaultLang,
     fallbackNS: "common",
     defaultNS: "common",
