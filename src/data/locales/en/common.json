@@ -4,5 +4,12 @@
     "name": "EngiQueers Concordia",
     "logo": "EngiQueers Concordia Logo",
     "motto": "Supporting Diversity in Engineering."
+  },
+  "pages": {
+    "home": "Home",
+    "about-us": "About Us",
+    "initiatives": "Initiatives",
+    "sponsors": "Sponsors",
+    "contact-us": "Contact Us"
   }
 }

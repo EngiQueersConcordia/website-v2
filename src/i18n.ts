@@ -23,7 +23,7 @@ export async function initI18n(context: APIContext): Promise<i18n> {
   const i18n = i18next.createInstance();
   await i18n.init({
     resources,
-    fallbackLng: defaultLang,
+    fallbackLng: !import.meta.env.DEV ? defaultLang : undefined,
     fallbackNS: "common",
     defaultNS: "common",
     interpolation: { escapeValue: false }, // Astro escapes what {t(...)} renders

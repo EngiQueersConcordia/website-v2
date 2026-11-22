@@ -28,6 +28,10 @@ tasks:
     deps:
       - lint:eslint
       - lint:i18next
+  i18n:
+    desc: "Display translation status"
+    cmd: npx i18next-cli status
+    ignore_error: true
 
 
   generate:i18n-types:
@@ -46,6 +50,5 @@ tasks:
 
   lint:eslint:
     cmd: npx eslint
-
   lint:i18next:
     cmd: npx i18next-cli lint

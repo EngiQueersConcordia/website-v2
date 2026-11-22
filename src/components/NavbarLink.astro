@@ -2,16 +2,18 @@
 import { getRelativeLocaleUrl } from "astro:i18n";
 interface Props {
   href: string;
+  hrefNoMangle?: boolean;
 }
-const { href } = Astro.props;
+const { href, hrefNoMangle = false } = Astro.props;
 
-const currentPath = new URL(Astro.request.url).pathname;
-const isActive = currentPath === href;
+const destination = hrefNoMangle
+  ? href
+  : getRelativeLocaleUrl(Astro.locals.i18n.language, href);
+
+const currentPath = Astro.url.pathname;
+const isActive = currentPath === destination;
 ---
 
-<a
-  href={getRelativeLocaleUrl(Astro.locals.i18n.language, href)}
-  class:list={[{ "underline font-bold": isActive }]}
->
+<a href={destination} class:list={[{ "underline font-bold": isActive }]}>
   <slot />
 </a>

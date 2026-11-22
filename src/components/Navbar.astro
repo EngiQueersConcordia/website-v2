@@ -2,15 +2,14 @@
 import logoDark from "../assets/logo-dark.svg";
 import NavbarLink from "./NavbarLink.astro";
 import { getRelativeLocaleUrl } from "astro:i18n";
+import { delocalizePath } from "../i18n";
 
-const t = Astro.locals.i18n.t;
+const i18n = Astro.locals.i18n;
+const t = i18n.t;
 ---
 
 <header class="bg-black text-white font-serif max-h-20 flex text-lg/5">
-  <a
-    href={getRelativeLocaleUrl(Astro.locals.i18n.language)}
-    class="flex items-center line"
-  >
+  <a href={getRelativeLocaleUrl(i18n.language)} class="flex items-center line">
     <img
       class="h-full w-auto p-3"
       src={logoDark.src}
@@ -24,19 +23,43 @@ const t = Astro.locals.i18n.t;
   <nav class="contents">
     <ol class="flex flex-row ml-auto items-center p-3 gap-6 bold text-xl">
       <li>
-        <NavbarLink href="/">Home</NavbarLink>
+        <NavbarLink href="/">{t("pages.home")}</NavbarLink>
       </li>
       <li>
-        <NavbarLink href="/about-us">About Us</NavbarLink>
+        <NavbarLink href="/about-us">{t("pages.about-us")}</NavbarLink>
       </li>
       <li>
-        <NavbarLink href="/initiatives">Initiatives</NavbarLink>
+        <NavbarLink href="/initiatives">{t("pages.initiatives")}</NavbarLink>
       </li>
       <li>
-        <NavbarLink href="/sponsors">Sponsors</NavbarLink>
+        <NavbarLink href="/sponsors">{t("pages.sponsors")}</NavbarLink>
       </li>
       <li>
-        <NavbarLink href="/contact-us">Contact Us</NavbarLink>
+        <NavbarLink href="/contact-us">{t("pages.contact-us")}</NavbarLink>
+      </li>
+      <li aria-hidden="true" class="border-r-gray-300 border-r h-[75%]" />
+      <li>
+        {i18n.language == "en" ? (
+          <NavbarLink
+            href={getRelativeLocaleUrl(
+              "fr",
+              delocalizePath(Astro.url.pathname),
+            )}
+            hrefNoMangle
+          >
+            FR
+          </NavbarLink>
+        ) : (
+          <NavbarLink
+            href={getRelativeLocaleUrl(
+              "en",
+              delocalizePath(Astro.url.pathname),
+            )}
+            hrefNoMangle
+          >
+            EN
+          </NavbarLink>
+        )}
       </li>
     </ol>
   </nav>
