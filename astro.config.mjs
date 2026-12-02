@@ -5,7 +5,12 @@ import tailwindcss from "@tailwindcss/vite";
 import mdx from "@astrojs/mdx";
 
 // https://astro.build/config
+// noinspection JSUnresolvedReference
 export default defineConfig({
+  // @ts-expect-error cba to include nodejs types
+  // eslint-disable-next-line
+  site: process.env.SITE_URL,
+
   vite: {
     plugins: [tailwindcss()],
   },

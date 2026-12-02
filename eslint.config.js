@@ -3,7 +3,7 @@ import js from "@eslint/js";
 import globals from "globals";
 import tseslint from "typescript-eslint";
 import css from "@eslint/css";
-import { defineConfig, includeIgnoreFile } from "eslint/config";
+import { defineConfig, globalIgnores, includeIgnoreFile } from "eslint/config";
 import astro from "eslint-plugin-astro";
 import { resolve } from "node:path";
 import eslintConfigPrettier from "eslint-config-prettier/flat";
@@ -12,6 +12,7 @@ import jsxA11y from "eslint-plugin-jsx-a11y-x";
 
 export default defineConfig([
   includeIgnoreFile(resolve(import.meta.dirname, ".gitignore")),
+  globalIgnores(["src/@types/resources.d.ts"]),
   {
     files: ["**/*.css"],
     language: "css/css",

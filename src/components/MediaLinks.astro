@@ -1,0 +1,30 @@
+---
+import Image from "astro/components/Image.astro";
+import { getCollection } from "astro:content";
+const t = Astro.locals.i18n.t;
+
+const mediaLinks = Object.entries(await getCollection("mediaLinks")).toSorted(
+  (a, b) => a[0].localeCompare(b[0]),
+);
+---
+
+<nav aria-label={t("common:media-links.label")}>
+  <ul class="flex flex-row gap-10">
+    {mediaLinks.map(([, mediaLink]) => (
+      <li>
+        <a
+          href={mediaLink.data.link}
+          class="rounded-[50%] p-2 bg-black flex w-15 h-15"
+        >
+          <Image
+            class="stroke-white"
+            src={mediaLink.data.image}
+            height={mediaLink.data.image.height}
+            width={mediaLink.data.image.width}
+            alt={mediaLink.data.alt}
+          />
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

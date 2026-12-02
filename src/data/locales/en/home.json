@@ -1,2 +1,11 @@
 {
+  "images": {
+    "1.jpg": "TODO",
+    "2.jpg": "TODO",
+    "3.jpg": "TODO",
+    "4.jpg": "TODO"
+  },
+  "section": {
+    "gallery": "Photo Gallery"
+  }
 }

@@ -1,0 +1,24 @@
+---
+import Image from "astro/components/Image.astro";
+import logoDark from "../assets/logo-dark.svg";
+
+const t = Astro.locals.i18n.t;
+---
+
+<footer class="bg-black text-white font-serif h-40 p-5 flex flex-row items-center justify-center">
+  <Image
+    class="h-full w-auto p-3"
+    src={logoDark}
+    height={logoDark.height}
+    width={logoDark.width}
+    alt={t("common:engiqueers.logo")}
+  />
+  <div class="flex flex-col gap-7 items-center text-center">
+    <nav class="underline gap-5 flex flex-row">
+      <a href="https://example.org">{t("common:footer.links.privacy")}</a>
+      <a href="https://example.org">{t("common:footer.links.terms")}</a>
+      <a href="https://example.org">{t("common:footer.links.feedback")}</a>
+    </nav>
+    <span>{t("common:footer.copyright")}</span>
+  </div>
+</footer>

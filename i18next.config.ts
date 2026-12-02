@@ -7,8 +7,8 @@ export default defineConfig({
   extract: {
     input: "src/**/*.{astro,ts}",
     output: "src/data/locales/{{language}}/{{namespace}}.json",
-    fallbackNS: "common",
-    defaultNS: "common",
+    defaultNS: "none",
+    preservePatterns: ["home:images.*"],
   },
   plugins: [astro()],
 });

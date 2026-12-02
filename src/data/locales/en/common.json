@@ -1,15 +1,25 @@
 {
-  "test": "Test (English)",
   "engiqueers": {
-    "name": "EngiQueers Concordia",
     "logo": "EngiQueers Concordia Logo",
-    "motto": "Supporting Diversity in Engineering."
+    "motto": "Supporting Diversity in Engineering.",
+    "name": "EngiQueers Concordia"
+  },
+  "footer": {
+    "copyright": "© EngiQueers Concordia. Montreal, QC, Canada",
+    "links": {
+      "feedback": "Site feedback",
+      "privacy": "Privacy",
+      "terms": "Terms of Service"
+    }
   },
   "pages": {
-    "home": "Home",
     "about-us": "About Us",
+    "contact-us": "Contact Us",
+    "home": "Home",
     "initiatives": "Initiatives",
-    "sponsors": "Sponsors",
-    "contact-us": "Contact Us"
+    "sponsors": "Sponsors"
+  },
+  "media-links": {
+    "label": "Social Media Links"
   }
 }

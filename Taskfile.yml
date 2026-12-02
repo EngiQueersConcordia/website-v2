@@ -22,7 +22,7 @@ tasks:
     desc: "Run dev server"
     deps:
       - generate
-    cmd: npx astro dev
+    cmd: npx astro dev {{.CLI_ARGS}}
   lint:
     desc: "Run linters"
     deps:
@@ -30,7 +30,7 @@ tasks:
       - lint:i18next
   i18n:
     desc: "Display translation status"
-    cmd: npx i18next-cli status
+    cmd: npx i18next-cli {{.CLI_ARGS}}
     ignore_error: true
 
 
@@ -40,15 +40,12 @@ tasks:
       - /i18next.config.ts
     generates:
       - src/@types/**
-    cmd: npx i18next-cli types
+    cmd: npx i18next-cli types {{.CLI_ARGS}}
 
   build:astro:
-    cmd: npx astro build
-    use_gitignore: true
-    sources:
-      - "src/**/*"
+    cmd: npx astro build {{.CLI_ARGS}}
 
   lint:eslint:
-    cmd: npx eslint
+    cmd: npx eslint {{.CLI_ARGS}}
   lint:i18next:
-    cmd: npx i18next-cli lint
+    cmd: npx i18next-cli lint {{.CLI_ARGS}}

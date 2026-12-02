@@ -1,6 +1,6 @@
 // src/i18n/index.ts
 import i18next, { type i18n } from "i18next";
-import type { APIContext } from "astro";
+import { type APIContext } from "astro";
 
 const files = import.meta.glob<Record<string, string>>(
   "./data/locales/*/*.json",
@@ -24,8 +24,7 @@ export async function initI18n(context: APIContext): Promise<i18n> {
   await i18n.init({
     resources,
     fallbackLng: !import.meta.env.DEV ? defaultLang : undefined,
-    fallbackNS: "common",
-    defaultNS: "common",
+    defaultNS: "none",
     interpolation: { escapeValue: false }, // Astro escapes what {t(...)} renders
   });
 

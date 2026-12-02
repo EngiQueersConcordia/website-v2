@@ -1,19 +1,60 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import logoLight from "../../assets/logo-light.svg";
+import type { ImageMetadata } from "astro";
+import Image from "astro/components/Image.astro";
+import type { ParseKeys } from "i18next";
+import MediaLinks from "../../components/MediaLinks.astro";
 
 export { getStaticPaths } from "../../i18n";
-const t = Astro.locals.i18n.getFixedT(null, "home");
+const i18n = Astro.locals.i18n;
+const t = i18n.t;
+
+const images = Object.entries(
+  import.meta.glob<{ default: ImageMetadata }>("./*.{jpeg,jpg,png,gif}", {
+    eager: true,
+    base: "/src/data/home/gallery/",
+  }),
+)
+  .map(([name, img]) => [name.slice(2), img.default] as const)
+  .toSorted((a, b) => a[0].localeCompare(b[0]));
 ---
 
 <BaseLayout>
-  <img
-    src={logoLight.src}
-    height={logoLight.height}
-    width={logoLight.width}
-    alt={t("engiqueers.logo")}
-  />
-  <span>{t("engiqueers.name")}</span>
-  <span>{t("engiqueers.motto")}</span>
-  <span>{t("meow")}</span>
+  <div class="flex flex-col items-center font-serif mx-5">
+    <h1 class="grid grid-cols-[auto_1fr] items-stretch text-8xl my-8">
+      <Image
+        class="h-full w-full object-contain"
+        src={logoLight}
+        height={logoLight.height}
+        width={logoLight.width}
+        alt={t("common:engiqueers.logo")}
+      />
+      <span class="max-w-min">{t("common:engiqueers.name")}</span>
+    </h1>
+    <span class="text-2xl">{t("common:engiqueers.motto")}</span>
+
+    <section
+      aria-label={t("home:section.gallery")}
+      class="flex flex-wrap justify-center"
+    >
+      <ol class="contents">
+        {images.map(([name, image]) => (
+          <li class="basis-[50%]">
+            <Image
+              class="p-5 aspect-[1.5] object-cover mx-auto"
+              src={image}
+              alt={t(`home:images.${name}` as ParseKeys)}
+              width={image.width}
+              height={image.height}
+            />
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <div class="my-5">
+      <MediaLinks />
+    </div>
+  </div>
 </BaseLayout>

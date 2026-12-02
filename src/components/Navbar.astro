@@ -3,6 +3,7 @@ import logoDark from "../assets/logo-dark.svg";
 import NavbarLink from "./NavbarLink.astro";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import { delocalizePath } from "../i18n";
+import Image from "astro/components/Image.astro";
 
 const i18n = Astro.locals.i18n;
 const t = i18n.t;
@@ -10,32 +11,36 @@ const t = i18n.t;
 
 <header class="bg-black text-white font-serif max-h-20 flex text-lg/5">
   <a href={getRelativeLocaleUrl(i18n.language)} class="flex items-center line">
-    <img
+    <Image
       class="h-full w-auto p-3"
-      src={logoDark.src}
+      src={logoDark}
       height={logoDark.height}
       width={logoDark.width}
-      alt={t("engiqueers.logo")}
+      alt={t("common:engiqueers.logo")}
     />
-    {t("engiqueers.name")}
+    {t("common:engiqueers.name")}
   </a>
 
   <nav class="contents">
     <ol class="flex flex-row ml-auto items-center p-3 gap-6 bold text-xl">
       <li>
-        <NavbarLink href="/">{t("pages.home")}</NavbarLink>
+        <NavbarLink href="/">{t("common:pages.home")}</NavbarLink>
       </li>
       <li>
-        <NavbarLink href="/about-us">{t("pages.about-us")}</NavbarLink>
+        <NavbarLink href="/about-us">{t("common:pages.about-us")}</NavbarLink>
       </li>
       <li>
-        <NavbarLink href="/initiatives">{t("pages.initiatives")}</NavbarLink>
+        <NavbarLink href="/initiatives">
+          {t("common:pages.initiatives")}
+        </NavbarLink>
       </li>
       <li>
-        <NavbarLink href="/sponsors">{t("pages.sponsors")}</NavbarLink>
+        <NavbarLink href="/sponsors">{t("common:pages.sponsors")}</NavbarLink>
       </li>
       <li>
-        <NavbarLink href="/contact-us">{t("pages.contact-us")}</NavbarLink>
+        <NavbarLink href="/contact-us">
+          {t("common:pages.contact-us")}
+        </NavbarLink>
       </li>
       <li aria-hidden="true" class="border-r-gray-300 border-r h-[75%]" />
       <li>
