@@ -1,0 +1,36 @@
+- banner:
+  - link "Logo EngiQueers Concordia EngiQueers Concordia":
+    - /url: /fr
+    - img "Logo EngiQueers Concordia"
+    - text: ""
+  - navigation:
+    - list:
+      - listitem:
+        - link "pages.home":
+          - /url: /fr
+      - listitem:
+        - link "pages.about-us":
+          - /url: /fr/about-us
+      - listitem:
+        - link "pages.initiatives":
+          - /url: /fr/initiatives
+      - listitem:
+        - link "pages.sponsors":
+          - /url: /fr/sponsors
+      - listitem:
+        - link "pages.contact-us":
+          - /url: /fr/contact-us
+      - listitem:
+        - link "EN":
+          - /url: /about-us
+- main
+- contentinfo:
+  - img "Logo EngiQueers Concordia"
+  - navigation:
+    - link "footer.links.privacy":
+      - /url: https://example.org
+    - link "footer.links.terms":
+      - /url: https://example.org
+    - link "footer.links.feedback":
+      - /url: https://example.org
+  - text: footer.copyright

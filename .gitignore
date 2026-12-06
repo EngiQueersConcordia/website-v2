@@ -21,3 +21,10 @@ pnpm-debug.log*
 .DS_Store
 
 .task/
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/

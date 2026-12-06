@@ -19,7 +19,9 @@ export const languages = { en: "English", fr: "Français" } as const;
 export type Lang = keyof typeof languages;
 export const defaultLang: Lang = "en";
 
-export async function initI18n(context: APIContext): Promise<i18n> {
+export async function initI18n(lang: string | null = null): Promise<i18n> {
+  lang ??= defaultLang;
+
   const i18n = i18next.createInstance();
   await i18n.init({
     resources,
@@ -27,10 +29,12 @@ export async function initI18n(context: APIContext): Promise<i18n> {
     defaultNS: "none",
     interpolation: { escapeValue: false }, // Astro escapes what {t(...)} renders
   });
-
-  const lang = context.params.lang ?? defaultLang;
   await i18n.changeLanguage(lang);
   return i18n;
+}
+
+export function initI18nFromContext(context: APIContext): Promise<i18n> {
+  return initI18n(context.params.lang);
 }
 
 // A t() for one language and, if given, one namespace.
@@ -39,6 +43,7 @@ export async function initI18n(context: APIContext): Promise<i18n> {
 export function getStaticPaths() {
   return (Object.keys(languages) as (string | undefined)[])
     .concat([undefined])
+    .filter((x) => x != defaultLang)
     .map((lang) => ({
       params: { lang },
     }));

@@ -1,0 +1,36 @@
+- banner:
+  - link "EngiQueers Concordia Logo EngiQueers Concordia":
+    - /url: /
+    - img "EngiQueers Concordia Logo"
+    - text: ""
+  - navigation:
+    - list:
+      - listitem:
+        - link "Home":
+          - /url: /
+      - listitem:
+        - link "About Us":
+          - /url: /about-us
+      - listitem:
+        - link "Initiatives":
+          - /url: /initiatives
+      - listitem:
+        - link "Sponsors":
+          - /url: /sponsors
+      - listitem:
+        - link "Contact Us":
+          - /url: /contact-us
+      - listitem:
+        - link "FR":
+          - /url: /fr/about-us
+- main
+- contentinfo:
+  - img "EngiQueers Concordia Logo"
+  - navigation:
+    - link "Privacy":
+      - /url: https://example.org
+    - link "Terms of Service":
+      - /url: https://example.org
+    - link "Site feedback":
+      - /url: https://example.org
+  - text: © EngiQueers Concordia. Montreal, QC, Canada

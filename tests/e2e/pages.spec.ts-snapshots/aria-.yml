@@ -1,0 +1,68 @@
+- banner:
+  - link "EngiQueers Concordia Logo EngiQueers Concordia":
+    - /url: /
+    - img "EngiQueers Concordia Logo"
+    - text: ""
+  - navigation:
+    - list:
+      - listitem:
+        - link "Home":
+          - /url: /
+      - listitem:
+        - link "About Us":
+          - /url: /about-us
+      - listitem:
+        - link "Initiatives":
+          - /url: /initiatives
+      - listitem:
+        - link "Sponsors":
+          - /url: /sponsors
+      - listitem:
+        - link "Contact Us":
+          - /url: /contact-us
+      - listitem:
+        - link "FR":
+          - /url: /fr
+- main:
+  - heading "EngiQueers Concordia Logo EngiQueers Concordia" [level=1]:
+    - img "EngiQueers Concordia Logo"
+    - text: ""
+  - text: Supporting Diversity in Engineering.
+  - region "Photo Gallery":
+    - list:
+      - listitem:
+        - img "TODO"
+      - listitem:
+        - img "TODO"
+      - listitem:
+        - img "TODO"
+      - listitem:
+        - img "TODO"
+  - navigation "Social Media Links":
+    - list:
+      - listitem:
+        - link "Discord":
+          - /url: https://discord.gg/2S2B73tmk5
+          - img "Discord"
+      - listitem:
+        - link "YouTube":
+          - /url: https://www.youtube.com/@EngiQueersConcordia
+          - img "YouTube"
+      - listitem:
+        - link "Instagram":
+          - /url: https://www.instagram.com/engiqueers.concordia/
+          - img "Instagram"
+      - listitem:
+        - link "Facebook":
+          - /url: https://www.facebook.com/engiqueers.conco/
+          - img "Facebook"
+- contentinfo:
+  - img "EngiQueers Concordia Logo"
+  - navigation:
+    - link "Privacy":
+      - /url: https://example.org
+    - link "Terms of Service":
+      - /url: https://example.org
+    - link "Site feedback":
+      - /url: https://example.org
+  - text: © EngiQueers Concordia. Montreal, QC, Canada

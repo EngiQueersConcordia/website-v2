@@ -1,3 +1,4 @@
+/// <reference types="node" />
 // @ts-check
 import { defineConfig, fontProviders } from "astro/config";
 
@@ -7,8 +8,6 @@ import mdx from "@astrojs/mdx";
 // https://astro.build/config
 // noinspection JSUnresolvedReference
 export default defineConfig({
-  // @ts-expect-error cba to include nodejs types
-  // eslint-disable-next-line
   site: process.env.SITE_URL,
 
   vite: {
@@ -58,5 +57,9 @@ export default defineConfig({
   i18n: {
     defaultLocale: "en",
     locales: ["en", "fr"],
+  },
+
+  devToolbar: {
+    enabled: false,
   },
 });

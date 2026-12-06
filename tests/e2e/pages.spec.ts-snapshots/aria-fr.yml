@@ -1,0 +1,68 @@
+- banner:
+  - link "Logo EngiQueers Concordia EngiQueers Concordia":
+    - /url: /fr
+    - img "Logo EngiQueers Concordia"
+    - text: ""
+  - navigation:
+    - list:
+      - listitem:
+        - link "pages.home":
+          - /url: /fr
+      - listitem:
+        - link "pages.about-us":
+          - /url: /fr/about-us
+      - listitem:
+        - link "pages.initiatives":
+          - /url: /fr/initiatives
+      - listitem:
+        - link "pages.sponsors":
+          - /url: /fr/sponsors
+      - listitem:
+        - link "pages.contact-us":
+          - /url: /fr/contact-us
+      - listitem:
+        - link "EN":
+          - /url: /
+- main:
+  - heading "Logo EngiQueers Concordia EngiQueers Concordia" [level=1]:
+    - img "Logo EngiQueers Concordia"
+    - text: ""
+  - text: engiqueers.motto
+  - region "section.gallery":
+    - list:
+      - listitem:
+        - img "images.1-jpg"
+      - listitem:
+        - img "images.2-jpg"
+      - listitem:
+        - img "images.3-jpg"
+      - listitem:
+        - img "images.4-jpg"
+  - navigation "media-links.label":
+    - list:
+      - listitem:
+        - link "Discord":
+          - /url: https://discord.gg/2S2B73tmk5
+          - img "Discord"
+      - listitem:
+        - link "YouTube":
+          - /url: https://www.youtube.com/@EngiQueersConcordia
+          - img "YouTube"
+      - listitem:
+        - link "Instagram":
+          - /url: https://www.instagram.com/engiqueers.concordia/
+          - img "Instagram"
+      - listitem:
+        - link "Facebook":
+          - /url: https://www.facebook.com/engiqueers.conco/
+          - img "Facebook"
+- contentinfo:
+  - img "Logo EngiQueers Concordia"
+  - navigation:
+    - link "footer.links.privacy":
+      - /url: https://example.org
+    - link "footer.links.terms":
+      - /url: https://example.org
+    - link "footer.links.feedback":
+      - /url: https://example.org
+  - text: footer.copyright

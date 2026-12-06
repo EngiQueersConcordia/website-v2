@@ -23,11 +23,18 @@ tasks:
     deps:
       - generate
     cmd: npx astro dev {{.CLI_ARGS}}
+  preview:
+    desc: "Run preview server"
+    deps:
+      - generate
+    cmd: npx astro preview {{.CLI_ARGS}}
   lint:
     desc: "Run linters"
     deps:
       - lint:eslint
       - lint:i18next
+      - lint:vitest
+      - lint:playwright
   i18n:
     desc: "Display translation status"
     cmd: npx i18next-cli {{.CLI_ARGS}}
@@ -49,3 +56,7 @@ tasks:
     cmd: npx eslint {{.CLI_ARGS}}
   lint:i18next:
     cmd: npx i18next-cli lint {{.CLI_ARGS}}
+  lint:vitest:
+    cmd: npx vitest run
+  lint:playwright:
+    cmd: npx playwright test

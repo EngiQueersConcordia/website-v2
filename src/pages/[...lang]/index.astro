@@ -1,23 +1,14 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import logoLight from "../../assets/logo-light.svg";
-import type { ImageMetadata } from "astro";
 import Image from "astro/components/Image.astro";
 import type { ParseKeys } from "i18next";
 import MediaLinks from "../../components/MediaLinks.astro";
+import { images } from "../../data/home/gallery";
 
 export { getStaticPaths } from "../../i18n";
 const i18n = Astro.locals.i18n;
 const t = i18n.t;
-
-const images = Object.entries(
-  import.meta.glob<{ default: ImageMetadata }>("./*.{jpeg,jpg,png,gif}", {
-    eager: true,
-    base: "/src/data/home/gallery/",
-  }),
-)
-  .map(([name, img]) => [name.slice(2), img.default] as const)
-  .toSorted((a, b) => a[0].localeCompare(b[0]));
 ---
 
 <BaseLayout>
