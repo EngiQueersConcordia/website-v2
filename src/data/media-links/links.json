@@ -1,22 +1,22 @@
 {
   "0-discord": {
     "alt": "Discord",
-    "link": "https://example.org",
+    "link": "https://discord.gg/2S2B73tmk5",
     "image": "./discord.svg"
   },
   "1-youtube": {
     "alt": "YouTube",
-    "link": "https://example.org",
+    "link": "https://www.youtube.com/@EngiQueersConcordia",
     "image": "./youtube.svg"
   },
   "2-instagram": {
     "alt": "Instagram",
-    "link": "https://example.org",
+    "link": "https://www.instagram.com/engiqueers.concordia/",
     "image": "./instagram.svg"
   },
   "3-facebook": {
     "alt": "Facebook",
-    "link": "https://example.org",
+    "link": "https://www.facebook.com/engiqueers.conco/",
     "image": "./facebook.svg"
   }
 }
