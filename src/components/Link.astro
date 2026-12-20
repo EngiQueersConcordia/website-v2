@@ -6,13 +6,15 @@ type Props = HTMLAttributes<"a">;
 <a
   {...Astro.props}
   class:list={[
-    "block rounded-full p-5 border max-w-fit border-black",
+    "rounded-full p-4 px-8 border max-w-fit border-black text-center flex flex-row items-center",
     Astro.props["class:list"],
   ]}
   target="_blank"
 >
-  <slot />
-  <span role="presentation" aria-hidden="true" class="ml-8">
+  <span class="block px-2">
+    <slot />
+  </span>
+  <span role="presentation" aria-hidden="true" class="block w-0">
     →
   </span>
 </a>
