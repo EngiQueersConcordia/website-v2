@@ -69,7 +69,7 @@ export default defineConfig({
   ],
 
   webServer: {
-    command: "task preview",
+    command: "task dev",
     url: "http://[::1]:4321",
     reuseExistingServer: !process.env.CI,
     stdout: "pipe",

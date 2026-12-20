@@ -8,7 +8,7 @@ const routes = JSON.parse(
 
 test.describe("all pages", () => {
   for (const route of routes) {
-    test.describe(`for page ${route}`, () => {
+    test.describe(`for page /${route}`, () => {
       test("loads", async ({ page }) => {
         const jsErrors: string[] = [];
         const consoleErrors: string[] = [];
@@ -56,6 +56,19 @@ test.describe("all pages", () => {
       test("aria-snapshot", async ({ page }) => {
         await page.goto("/" + route);
         await expect(page).toMatchAriaSnapshot({ name: `aria-${route}.yml` });
+      });
+
+      test("no missing i18n", async ({ page }) => {
+        await page.goto("/" + route);
+        await page.waitForLoadState("networkidle");
+
+        const content = await page.content({ includeShadow: true });
+        const matches = [
+          ...content
+            .matchAll(/\[\[MISSING\[\[(.*?)]]MISSING]]/g)
+            .map((x) => x[1]),
+        ];
+        expect(matches).toHaveLength(0);
       });
     });
   }

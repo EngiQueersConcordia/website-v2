@@ -28,6 +28,9 @@ export async function initI18n(lang: string | null = null): Promise<i18n> {
     fallbackLng: !import.meta.env.DEV ? defaultLang : undefined,
     defaultNS: "none",
     interpolation: { escapeValue: false }, // Astro escapes what {t(...)} renders
+    parseMissingKeyHandler: !import.meta.env.DEV
+      ? undefined
+      : (key: string) => `[[MISSING[[${key}]]MISSING]]`,
   });
   await i18n.changeLanguage(lang);
   return i18n;
