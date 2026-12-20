@@ -31,6 +31,7 @@ export async function initI18n(lang: string | null = null): Promise<i18n> {
     parseMissingKeyHandler: !import.meta.env.DEV
       ? undefined
       : (key: string) => `[[MISSING[[${key}]]MISSING]]`,
+    returnObjects: true,
   });
   await i18n.changeLanguage(lang);
   return i18n;

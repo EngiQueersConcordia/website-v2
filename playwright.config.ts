@@ -42,6 +42,7 @@ export default defineConfig({
     },
     toMatchAriaSnapshot: {
       pathTemplate: "{testDir}/{testFilePath}-snapshots/{arg}{ext}",
+      children: "deep-equal",
     },
   },
 

@@ -31,13 +31,13 @@
   - region "Photo Gallery":
     - list:
       - listitem:
-        - img "TODO"
+        - img "[[MISSING[[images.1-jpg]]MISSING]]"
       - listitem:
-        - img "TODO"
+        - img "[[MISSING[[images.2-jpg]]MISSING]]"
       - listitem:
-        - img "TODO"
+        - img "[[MISSING[[images.3-jpg]]MISSING]]"
       - listitem:
-        - img "TODO"
+        - img "[[MISSING[[images.4-jpg]]MISSING]]"
   - navigation "Social Media Links":
     - list:
       - listitem:

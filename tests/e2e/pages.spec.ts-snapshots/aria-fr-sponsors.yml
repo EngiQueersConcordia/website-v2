@@ -6,19 +6,19 @@
   - navigation:
     - list:
       - listitem:
-        - link "pages.home":
+        - link "[[MISSING[[pages.home]]MISSING]]":
           - /url: /fr
       - listitem:
-        - link "pages.about-us":
+        - link "[[MISSING[[pages.about-us]]MISSING]]":
           - /url: /fr/about-us
       - listitem:
-        - link "pages.initiatives":
+        - link "[[MISSING[[pages.initiatives]]MISSING]]":
           - /url: /fr/initiatives
       - listitem:
-        - link "pages.sponsors":
+        - link "[[MISSING[[pages.sponsors]]MISSING]]":
           - /url: /fr/sponsors
       - listitem:
-        - link "pages.contact-us":
+        - link "[[MISSING[[pages.contact-us]]MISSING]]":
           - /url: /fr/contact-us
       - listitem:
         - link "EN":
@@ -27,10 +27,10 @@
 - contentinfo:
   - img "Logo EngiQueers Concordia"
   - navigation:
-    - link "footer.links.privacy":
+    - link "[[MISSING[[footer.links.privacy]]MISSING]]":
       - /url: https://example.org
-    - link "footer.links.terms":
+    - link "[[MISSING[[footer.links.terms]]MISSING]]":
       - /url: https://example.org
-    - link "footer.links.feedback":
+    - link "[[MISSING[[footer.links.feedback]]MISSING]]":
       - /url: https://example.org
-  - text: footer.copyright
+  - text: "[[MISSING[[footer.copyright]]MISSING]]"

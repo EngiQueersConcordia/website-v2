@@ -6,5 +6,6 @@ declare module "i18next" {
     enableSelector: false;
     defaultNS: "none";
     resources: Resources;
+    returnObjects: true;
   }
 }

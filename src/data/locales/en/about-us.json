@@ -1,0 +1,25 @@
+{
+  "heading": "About us",
+  "image-alt": "",
+  "description": [
+    "EngiQueers Concordia is a student-run association at Concordia University creating a welcoming and empowering community for 2SLGBTQIA+ students and allies in engineering, computer science, and STEM.",
+    "We provide opportunities to connect, learn, celebrate, and grow through social events, workshops, professional networking, advocacy, and outreach. Our goal is to help students build meaningful connections within the Concordia community while creating space for queer students to be themselves and feel supported throughout their university experience."
+  ],
+  "community": {
+    "header": "Organization & Community",
+    "description-list": [
+      "Member association of the Engineering and Computer Science Association (ECA) Concordia",
+      "Concordia chapter of EngiQueers Canada",
+      "Student-run and volunteer-led",
+      "Governed by our {constitutionLink}Constitution{/constitutionLink} and Concordia University policies"
+    ],
+    "description": [
+      "Our executive team works together to organize events, support our members, build partnerships, and advocate for a more inclusive engineering and STEM community at Concordia.",
+      "{execButton}Become a Volunteer/Executive",
+      "EngiQueers is more than an executive team. Our community includes students who participate in our events, follow our initiatives, connect with us online, and support our mission.",
+      "Our events are designed with our 2SLGBTQIA+ community in mind while welcoming allies and members of the broader Concordia community.",
+      "Whether you are looking for a social space, professional connections, educational opportunities, or simply other queer people in STEM, there is a place for you at EngiQueers.",
+      "{memberButton}Become a Member"
+    ]
+  }
+}

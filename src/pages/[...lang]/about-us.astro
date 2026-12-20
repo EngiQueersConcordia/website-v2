@@ -1,6 +1,108 @@
 ---
+import Picture from "astro/components/Picture.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import Frill from "../../components/Frill.astro";
+import Link from "../../components/Link.astro";
 export { getStaticPaths } from "../../i18n";
+const i18n = Astro.locals.i18n;
+const t = i18n.t;
 ---
 
-<BaseLayout />
+<BaseLayout>
+  <div class="text-xl">
+    <section
+      aria-labelledby="section-header"
+      class="min-h-[calc(100vh-5rem)] bg-black text-white flex flex-col"
+    >
+      <div class="w-full max-w-300 mx-auto p-10">
+        <div class="flex flex-row content-start justify-between pb-7">
+          <h1
+            id="section-header"
+            class="uppercase font-serif text-5xl text-center"
+          >
+            {t("about-us:heading")}
+          </h1>
+          <Picture
+            src="https://picsum.photos/650/450"
+            alt={t("about-us:image-alt")}
+            width={650}
+            height={450}
+            pictureAttributes={{
+              class: "max-w-1/2",
+            }}
+          />
+        </div>
+        <div class="contents">
+          {t("about-us:description").map((p) => (
+            <p>{p}</p>
+          ))}
+        </div>
+      </div>
+      <Frill />
+    </section>
+    <section aria-labelledby="community-header" class="min-h-screen">
+      <div class="p-10 mx-auto max-w-300 flex flex-col">
+        <h1
+          id="community-header"
+          class="uppercase font-serif text-5xl text-left max-w-150 line-h leading-18"
+        >
+          {t("about-us:community.header")}
+        </h1>
+        <ul
+          id="community-description-list"
+          class="list-inside list-disc font-bold my-10"
+        >
+          {t("about-us:community.description-list").map((p) => {
+            if (p.includes("{constitutionLink}")) {
+              const [before, linkText, after] = p.split(
+                RegExp("{constitutionLink}|{/constitutionLink}"),
+              );
+              return (
+                <li>
+                  {before}
+                  <a href="https://example.org" class="link">
+                    {linkText}
+                  </a>
+                  {after}
+                  {after}
+                </li>
+              );
+            }
+
+            return <li>{p}</li>;
+          })}
+        </ul>
+        <div id="community-description" class="contents">
+          {t("about-us:community.description").map((p) => {
+            if (p.startsWith("{execButton}")) {
+              const [, linkText] = p.split("{execButton}");
+              return <Link href="https://example.org">{linkText}</Link>;
+            }
+            if (p.startsWith("{memberButton}")) {
+              const [, linkText] = p.split("{memberButton}");
+              return <Link href="https://example.org">{linkText}</Link>;
+            }
+
+            return <p>{p}</p>;
+          })}
+        </div>
+        <style>
+          #community-description-list > li:not(:last-child) {
+            margin-bottom: 1rem;
+          }
+
+          #community-description {
+            & > a {
+              margin-block: 5rem 5rem;
+              margin-inline: auto;
+            }
+            & > p:not(:last-child) {
+              margin-bottom: 1rem;
+            }
+          }
+        </style>
+      </div>
+      <Frill />
+    </section>
+  </div>
+</BaseLayout>

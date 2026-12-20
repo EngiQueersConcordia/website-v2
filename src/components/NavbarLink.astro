@@ -14,6 +14,10 @@ const currentPath = Astro.url.pathname;
 const isActive = currentPath === destination;
 ---
 
-<a href={destination} class:list={[{ "underline font-bold": isActive }]}>
+<a
+  href={destination}
+  class:list={[{ "underline font-bold": isActive }]}
+  aria-current={isActive ? "page" : "false"}
+>
   <slot />
 </a>

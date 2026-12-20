@@ -23,7 +23,31 @@
       - listitem:
         - link "FR":
           - /url: /fr/about-us
-- main
+- main:
+  - region "About us":
+    - heading "About us" [level=1]
+    - img "[[MISSING[[image-alt]]MISSING]]"
+    - paragraph: EngiQueers Concordia is a student-run association at Concordia University creating a welcoming and empowering community for 2SLGBTQIA+ students and allies in engineering, computer science, and STEM.
+    - paragraph: We provide opportunities to connect, learn, celebrate, and grow through social events, workshops, professional networking, advocacy, and outreach. Our goal is to help students build meaningful connections within the Concordia community while creating space for queer students to be themselves and feel supported throughout their university experience.
+  - region "Organization & Community":
+    - heading "Organization & Community" [level=1]
+    - list:
+      - listitem: Member association of the Engineering and Computer Science Association (ECA) Concordia
+      - listitem: Concordia chapter of EngiQueers Canada
+      - listitem: Student-run and volunteer-led
+      - listitem:
+        - text: Governed by our
+        - link "Constitution":
+          - /url: https://example.org
+        - text: and Concordia University policies and Concordia University policies
+    - paragraph: Our executive team works together to organize events, support our members, build partnerships, and advocate for a more inclusive engineering and STEM community at Concordia.
+    - link "Become a Volunteer/Executive":
+      - /url: https://example.org
+    - paragraph: EngiQueers is more than an executive team. Our community includes students who participate in our events, follow our initiatives, connect with us online, and support our mission.
+    - paragraph: Our events are designed with our 2SLGBTQIA+ community in mind while welcoming allies and members of the broader Concordia community.
+    - paragraph: Whether you are looking for a social space, professional connections, educational opportunities, or simply other queer people in STEM, there is a place for you at EngiQueers.
+    - link "Become a Member":
+      - /url: https://example.org
 - contentinfo:
   - img "EngiQueers Concordia Logo"
   - navigation:
