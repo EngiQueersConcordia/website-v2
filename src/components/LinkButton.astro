@@ -8,7 +8,7 @@ type Props = HTMLAttributes<"a">;
   {...Astro.props}
   class:list={[
     "rounded-full p-4 px-8 border max-w-fit border-black text-center flex flex-row items-center hover:underline",
-    Astro.props["class:list"],
+    Astro.props.class,
   ]}
   target="_blank"
 >

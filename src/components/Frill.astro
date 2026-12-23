@@ -1,5 +1,85 @@
 ---
+import type { HTMLAttributes } from "astro/types";
+type Props = HTMLAttributes<"div">;
+
+const { class: classList, ...restProps } = Astro.props;
 ---
 
-<!--TODO: make it follow the flag colors-->
-<div role="presentation" class="w-full h-8 bg-amber-300 mt-auto"></div>
+<div
+  role="presentation"
+  {...restProps}
+  class:list={["w-full h-8 mt-auto frill @container", classList]}
+></div>
+
+<style>
+  .frill {
+    background: white;
+    background: linear-gradient(
+      120deg,
+      hsl(3 82 49) -50% 4em,
+      white calc(1px + 4em + (1.25em + 2.5em) * 0)
+        calc(-1px + 4em + (1.25em + 2.5em) * 0 + 1.25em),
+
+      hsl(31 89 52) calc(4em + (1.25em + 2.5em) * 0 + 1.25em)
+        calc(4em + (1.25em + 2.5em) * 1),
+      white calc(1px + 4em + (1.25em + 2.5em) * 1)
+        calc(-1px + 4em + (1.25em + 2.5em) * 1 + 1.25em),
+
+      hsl(57 86 54) calc(4em + (1.25em + 2.5em) * 1 + 1.25em)
+        calc(4em + (1.25em + 2.5em) * 2),
+      white calc(1px + 4em + (1.25em + 2.5em) * 2)
+        calc(-1px + 4em + (1.25em + 2.5em) * 2 + 1.25em),
+
+      hsl(87 63 44) calc(4em + (1.25em + 2.5em) * 2 + 1.25em)
+        calc(4em + (1.25em + 2.5em) * 3),
+      white calc(1px + 4em + (1.25em + 2.5em) * 3)
+        calc(-1px + 4em + (1.25em + 2.5em) * 3 + 1.25em),
+
+      hsl(218 56 41) calc(4em + (1.25em + 2.5em) * 3 + 1.25em)
+        calc(4em + (1.25em + 2.5em) * 4),
+      white calc(1px + 4em + (1.25em + 2.5em) * 4)
+        calc(-1px + 4em + (1.25em + 2.5em) * 4 + 1.25em),
+
+      hsl(288 57 32) calc(4em + (1.25em + 2.5em) * 4 + 1.25em)
+        calc(4em + (1.25em + 2.5em) * 5),
+      white calc(1px + 4em + (1.25em + 2.5em) * 5)
+        calc(-1px + 4em + (1.25em + 2.5em) * 5 + 1.25em),
+
+      hsl(50 98 54) calc(4em + (1.25em + 2.5em) * 5 + 1.25em)
+        calc(4em + (1.25em + 2.5em) * 6),
+      white calc(1px + 4em + (1.25em + 2.5em) * 6)
+        calc(-1px + 4em + (1.25em + 2.5em) * 6 + 1.25em),
+
+      hsl(0 0 0) calc(4em + (1.25em + 2.5em) * 6 + 1.25em)
+        calc(4em + (1.25em + 2.5em) * 7),
+      white calc(1px + 4em + (1.25em + 2.5em) * 7)
+        calc(-1px + 4em + (1.25em + 2.5em) * 7 + 1.25em),
+
+      hsl(30 74 33) calc(4em + (1.25em + 2.5em) * 7 + 1.25em)
+        calc(4em + (1.25em + 2.5em) * 8),
+      white calc(1px + 4em + (1.25em + 2.5em) * 8)
+        calc(-1px + 4em + (1.25em + 2.5em) * 8 + 1.25em),
+
+      hsl(194 67 69) calc(4em + (1.25em + 2.5em) * 8 + 1.25em)
+        calc(4em + (1.25em + 2.5em) * 9),
+      white calc(1px + 4em + (1.25em + 2.5em) * 9)
+        calc(-1px + 4em + (1.25em + 2.5em) * 9 + 1.25em),
+
+      hsl(338 76 82) calc(4em + (1.25em + 2.5em) * 9 + 1.25em)
+        calc(4em + (1.25em + 2.5em) * 10),
+      white calc(1px + 4em + (1.25em + 2.5em) * 10)
+        calc(-1px + 4em + (1.25em + 2.5em) * 10 + 1.25em),
+
+      hsl(0 0 70) calc(4em + (1.25em + 2.5em) * 10 + 1.25em)
+        calc(4em + (1.25em + 2.5em) * 11),
+      white calc(1px + 4em + (1.25em + 2.5em) * 11)
+        calc(-1px + 4em + (1.25em + 2.5em) * 11 + 1.25em)
+    );
+  }
+
+  @media (max-width: 1100px) {
+    .frill {
+      font-size: calc(20px * (100cqw / (1100px)));
+    }
+  }
+</style>

@@ -1,10 +1,11 @@
 ---
 import { Icon } from "astro-icon/components";
+import type { HTMLAttributes } from "astro/types";
 interface Props extends HTMLAttributes<"a"> {
   external?: boolean;
 }
 
-const { external, "class:list": classList, target, ...restProps } = Astro.props;
+const { external, class: classList, target, ...restProps } = Astro.props;
 ---
 
 <a

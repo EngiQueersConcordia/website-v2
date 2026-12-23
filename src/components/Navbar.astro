@@ -9,8 +9,11 @@ const i18n = Astro.locals.i18n;
 const t = i18n.t;
 ---
 
-<header class="bg-black text-white border-white border-2 font-serif h-20 flex text-lg/5">
-  <a href={getRelativeLocaleUrl(i18n.language)} class="flex items-center line">
+<header class="bg-black text-white border-white border-2 shrink-0 font-serif h-20 flex text-lg/5 overflow-x-auto">
+  <a
+    href={getRelativeLocaleUrl(i18n.language)}
+    class="flex flex-row items-center line shrink-0"
+  >
     <Image
       class="h-full w-auto p-3"
       src={logoDark}
@@ -18,7 +21,7 @@ const t = i18n.t;
       width={logoDark.width}
       alt={t("common:engiqueers.logo")}
     />
-    {t("common:engiqueers.name")}
+    <span class="shrink-0 w-min">{t("common:engiqueers.name")}</span>
   </a>
 
   <nav class="contents">
