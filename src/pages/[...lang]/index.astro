@@ -13,7 +13,7 @@ const t = i18n.t;
 
 <BaseLayout>
   <div class="flex flex-col items-center font-serif mx-5">
-    <h1 class="grid grid-cols-[auto_1fr] items-stretch text-8xl my-8">
+    <h1 class="grid grid-cols-[auto_1fr] items-stretch my-8">
       <Image
         class="h-full w-full object-contain"
         src={logoLight}
@@ -21,7 +21,14 @@ const t = i18n.t;
         width={logoLight.width}
         alt={t("common:engiqueers.logo")}
       />
-      <span class="max-w-min">{t("common:engiqueers.name")}</span>
+      <span class="max-w-min ml-2" id="header-text">
+        {t("common:engiqueers.name")}
+      </span>
+      <style>
+        #header-text {
+          font-size: clamp(2rem, 8vw + 1rem, 4.8rem);
+        }
+      </style>
     </h1>
     <span class="text-2xl">{t("common:engiqueers.motto")}</span>
 
