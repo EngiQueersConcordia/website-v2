@@ -1,20 +1,19 @@
 ---
-import type { HTMLAttributes } from "astro/types";
-type Props = HTMLAttributes<"a">;
+import { Icon } from "astro-icon/components";
+interface Props extends HTMLAttributes<"a"> {
+  external?: boolean;
+}
+
+const { external, "class:list": classList, target, ...restProps } = Astro.props;
 ---
 
 <a
-  {...Astro.props}
-  class:list={[
-    "rounded-full p-4 px-8 border max-w-fit border-black text-center flex flex-row items-center",
-    Astro.props["class:list"],
-  ]}
-  target="_blank"
+  {...restProps}
+  class:list={["underline", classList]}
+  target={target ?? (external ? "_blank" : "")}
 >
-  <span class="block px-2">
-    <slot />
-  </span>
-  <span role="presentation" aria-hidden="true" class="block w-0">
-    →
-  </span>
+  <slot />
+  {external && (
+    <Icon name="material-symbols:open-in-new" class="inline ml-0.5 mb-2" />
+  )}
 </a>

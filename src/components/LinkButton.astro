@@ -1,0 +1,21 @@
+---
+import { Icon } from "astro-icon/components";
+import type { HTMLAttributes } from "astro/types";
+type Props = HTMLAttributes<"a">;
+---
+
+<a
+  {...Astro.props}
+  class:list={[
+    "rounded-full p-4 px-8 border max-w-fit border-black text-center flex flex-row items-center hover:underline",
+    Astro.props["class:list"],
+  ]}
+  target="_blank"
+>
+  <span class="block px-2">
+    <slot />
+  </span>
+  <div class="block w-0" role="presentation" aria-hidden="true">
+    <Icon name="material-symbols:arrow-forward" />
+  </div>
+</a>

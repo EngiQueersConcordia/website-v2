@@ -2,6 +2,7 @@
 import Picture from "astro/components/Picture.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Frill from "../../components/Frill.astro";
+import LinkButton from "../../components/LinkButton.astro";
 import Link from "../../components/Link.astro";
 export { getStaticPaths } from "../../i18n";
 const i18n = Astro.locals.i18n;
@@ -60,9 +61,9 @@ const t = i18n.t;
               return (
                 <li>
                   {before}
-                  <a href="https://example.org" class="link">
+                  <Link href="https://example.org" external>
                     {linkText}
-                  </a>
+                  </Link>
                   {after}
                   {after}
                 </li>
@@ -76,11 +77,15 @@ const t = i18n.t;
           {t("about-us:community.description").map((p) => {
             if (p.startsWith("{execButton}")) {
               const [, linkText] = p.split("{execButton}");
-              return <Link href="https://example.org">{linkText}</Link>;
+              return (
+                <LinkButton href="https://example.org">{linkText}</LinkButton>
+              );
             }
             if (p.startsWith("{memberButton}")) {
               const [, linkText] = p.split("{memberButton}");
-              return <Link href="https://example.org">{linkText}</Link>;
+              return (
+                <LinkButton href="https://example.org">{linkText}</LinkButton>
+              );
             }
 
             return <p>{p}</p>;

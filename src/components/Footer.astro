@@ -1,6 +1,7 @@
 ---
 import Image from "astro/components/Image.astro";
 import logoDark from "../assets/logo-dark.svg";
+import Link from "./Link.astro";
 
 const t = Astro.locals.i18n.t;
 ---
@@ -15,9 +16,11 @@ const t = Astro.locals.i18n.t;
   />
   <div class="flex flex-col gap-7 items-center text-center">
     <nav class="underline gap-5 flex flex-row">
-      <a href="https://example.org">{t("common:footer.links.privacy")}</a>
-      <a href="https://example.org">{t("common:footer.links.terms")}</a>
-      <a href="https://example.org">{t("common:footer.links.feedback")}</a>
+      <Link href="https://example.org">{t("common:footer.links.privacy")}</Link>
+      <Link href="https://example.org">{t("common:footer.links.terms")}</Link>
+      <Link href="https://example.org">
+        {t("common:footer.links.feedback")}
+      </Link>
     </nav>
     <span>{t("common:footer.copyright")}</span>
   </div>

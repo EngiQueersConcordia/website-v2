@@ -5,6 +5,8 @@ import { defineConfig, fontProviders } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 import mdx from "@astrojs/mdx";
 
+import icon from "astro-icon";
+
 // https://astro.build/config
 // noinspection JSUnresolvedReference
 export default defineConfig({
@@ -16,7 +18,7 @@ export default defineConfig({
 
   trailingSlash: "never",
 
-  integrations: [mdx()],
+  integrations: [mdx(), icon()],
 
   fonts: [
     {
