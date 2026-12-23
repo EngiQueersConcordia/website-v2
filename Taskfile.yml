@@ -22,7 +22,7 @@ tasks:
     desc: "Run dev server"
     deps:
       - generate
-    cmd: npx astro dev {{.CLI_ARGS}}
+    cmd: npx astro dev {{.CLI_ARGS}} --host 0.0.0.0
   preview:
     desc: "Run preview server"
     deps:

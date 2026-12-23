@@ -5,11 +5,19 @@ import { Font } from "astro:assets";
 import { defaultLang, delocalizePath, languages } from "../i18n";
 import { getAbsoluteLocaleUrl } from "astro:i18n";
 import Footer from "../components/Footer.astro";
+import type { HTMLAttributes } from "astro/types";
 const t = Astro.locals.i18n.t;
+interface Props {
+  htmlProps?: HTMLAttributes<"html">;
+}
 ---
 
 <!doctype html>
-<html lang={Astro.locals.i18n.language}>
+<html
+  lang={Astro.locals.i18n.language}
+  {...Astro.props.htmlProps}
+  class:list={["snap-mandatory snap-y", Astro.props.htmlProps?.class]}
+>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
